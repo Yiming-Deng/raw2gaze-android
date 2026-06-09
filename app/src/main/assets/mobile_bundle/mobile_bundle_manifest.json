@@ -1,0 +1,46 @@
+{
+  "bundle_type": "raw2gaze_efe_mobile_v2_android_240x320",
+  "default_model": "efe_mobile_v2_fp32.onnx",
+  "fp32": {
+    "model": "efe_mobile_v2_fp32.onnx",
+    "passed": true,
+    "input_shape": [1, 3, 240, 320],
+    "metrics": {
+      "angle_deg": 1.4820399,
+      "pog_mm": 16.742582,
+      "ray_valid_rate": 1.0
+    }
+  },
+  "int8": {
+    "model": "",
+    "passed": false,
+    "usable_as_default": false
+  },
+  "dynamic_int8": {
+    "model": "",
+    "passed": false,
+    "usable_as_default": false
+  },
+  "full_efe_candidates": [
+    {
+      "label": "efe_mobile_v2_fp32_240x320",
+      "model": "efe_mobile_v2_fp32.onnx",
+      "input": "face_img",
+      "input_shape": [1, 3, 240, 320],
+      "outputs": [
+        "pred_origin_3d",
+        "pred_gaze_vector",
+        "pred_pog_screen",
+        "ray_valid"
+      ],
+      "notes": "Current runtime model. The older INT8 candidate was removed because its accuracy gate failed."
+    }
+  ],
+  "gaze_only_candidates": [],
+  "smoke_vectors": "android_v2_smoke_vectors",
+  "smoke_max_abs_diff_threshold": 0.1,
+  "notes": [
+    "Runtime inputs: face_img, resized_camera_matrix, screen_transformation, inv_screen_transformation.",
+    "Default runtime uses FP32 because the prior QAT/QDQ INT8 export was not accurate enough for gaze point output."
+  ]
+}
